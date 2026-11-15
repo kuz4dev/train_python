@@ -4,7 +4,7 @@ import os
 from configuration import config as cfg
 from .button import Button
 from configuration import reset_game
-from .record import load, save
+from .record import load_count, save, load_score
 
 
 # пока показывает экран проигрыша
@@ -18,13 +18,19 @@ def gameover_screen():
     pygame.mixer.music.play(-1)
     
     # сохранение результата в json файл
-    read_record = load()
+    read_record = load_count()
     print(f"Предыдущий рекорд: {read_record}")
     if cfg.score > read_record:
         print(f"Новый рекорд: {cfg.score}")
-        save(cfg.score)
+        save(count=cfg.score)
+        
+    read_score = load_score()
+    print(f"Текущий счет: {read_score}")
 
-    text1 = cfg.font.render(f"Рекорд игры: {cfg.score}", True, (255, 255, 255))
+    save(lives=cfg.lives)
+    save(score=0)
+
+    text1 = cfg.font.render(f"Рекорд игры: {read_score}", True, (255, 255, 255))
     control_text1 = text1.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // 2))
 
     text2 = cfg.font.render(f"Лучший рекорд: {read_record}", True, (255, 255, 255))

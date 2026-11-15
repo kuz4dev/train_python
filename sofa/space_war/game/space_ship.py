@@ -1,4 +1,5 @@
 from configuration import config as cfg
+from .record import load_lives, save
 import pygame
 
 class Spaceship:
@@ -9,7 +10,7 @@ class Spaceship:
         self.y = cfg.spaceship_y
         self.image = cfg.spaceship_image
         self.speed = cfg.spaceship_speed
-        self.lives = cfg.lives
+        self.lives = load_lives()
     
     # отображение прямоугольника (размеры) корабля
     @property
@@ -48,4 +49,5 @@ class Spaceship:
     # уменьшает жизни при попадании метеорита и возвращает True если корабль жив, False если корабль уничтожен
     def minus_lives(self):
         self.lives -= 1
+        save(lives=self.lives)
         return self.is_alive

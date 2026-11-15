@@ -5,9 +5,12 @@ from configuration import config as cfg
 from .space_ship import Spaceship
 from .meteorit import Meteorit
 from .header import Header
+from .record import load_score, save
 
 #пока показывает основную игру
 def playng_game():
+    # подгружаем очки из info.json при старте
+    cfg.score = load_score()
     # создаем экземпляры классов
     ship = Spaceship()
     # создать список нажатых клавиш
@@ -93,6 +96,7 @@ def playng_game():
                         cfg.sound_loader["bang_sound"].play()
                         hit = True
                         cfg.score += 1
+                        save(score=cfg.score)
                         if bullet in cfg.bullets:
                             cfg.bullets.remove(bullet)
                         break

@@ -10,7 +10,7 @@ class Snake:
     def set_position(self, new_position):
         self.position = new_position
         
-    # меняем направление движения змейки
+    # меняем направление движения змейкиs
     def change_direction(self, new_direction):
         opposite_directions = {
             'UP': 'DOWN',
@@ -53,17 +53,19 @@ class Snake:
         return self.position in self.body[1:]
 
     def draw_body(self, screen):
-        head_color = pygame.Color(0, 255, 0)
-        # body_center_color = pygame.Color(0, 150, 0)
-        tail_color = pygame.Color(0, 200, 0)
+        head_color = pygame.Color(213,149,239)
+        body_center_color = pygame.Color(241,246,147)
+        tail_color = pygame.Color(110,235,237)
         
         length = len(self.body)
-        # добавляем вычисление центрального блока
         
         for i, one in enumerate(self.body):
-            t = i / (length - 1) if length > 1 else 0
-            
-            color = head_color.lerp(tail_color, t)
+            t = i / max(length - 1, 10)
+
+            if t < 0.5:
+                color = head_color.lerp(body_center_color, t * 2)
+            else:
+                color = body_center_color.lerp(tail_color, (t - 0.5) * 2)
             
             pygame.draw.rect(screen, color, pygame.Rect(one[0], one[1], cfg.BLOCK, cfg.BLOCK))
 

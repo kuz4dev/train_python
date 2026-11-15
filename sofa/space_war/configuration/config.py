@@ -68,6 +68,7 @@ score = 0
 #жизни
 lives = 3
 
+
 paused = False
 music = True
 running = False
