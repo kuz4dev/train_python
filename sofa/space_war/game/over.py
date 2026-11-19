@@ -27,8 +27,12 @@ def gameover_screen():
     read_score = load_score()
     print(f"Текущий счет: {read_score}")
 
-    save(lives=cfg.lives)
-    save(score=0)
+    save(
+        lives=cfg.lives,
+        score=0,
+        spaceship_x=cfg.spaceship_x,
+        spaceship_y=cfg.spaceship_y
+    )
 
     text1 = cfg.font.render(f"Рекорд игры: {read_score}", True, (255, 255, 255))
     control_text1 = text1.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // 2))

@@ -9,6 +9,8 @@ def show_start(screen, pause_font, clock):
     while cfg.start_screen:
         screen.blit(cfg.bedroom_background, cfg.bedroom_rect)
         screen.blit(cfg.console_image, cfg.console_rect)
+        start_button.draw(screen)
+        exit_button.draw(screen)
         
         opening_text = pause_font.render(f"Нажмите пробел для начала игры", True, (176,176,176))
         opening_text_rect = opening_text.get_rect(center = (cfg.WIDTH // 2, (cfg.HEIGHT // 2) - 30))
@@ -37,7 +39,7 @@ def show_start(screen, pause_font, clock):
 
         pygame.display.flip()
         
-        clock.tick(cfg.speed)
+        clock.tick(60)
         
         
 # Mouse button pressed at: (813, 504) - right click

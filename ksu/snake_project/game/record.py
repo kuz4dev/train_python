@@ -13,3 +13,5 @@ def load_record():
 def save_record(score):
     with open(cfg.RECORD_DIR, 'w', encoding='utf-8') as file:
         json.dump({ "record": score }, file)
+
+def save_game_sett(score, snake_position):

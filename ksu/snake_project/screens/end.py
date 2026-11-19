@@ -20,6 +20,8 @@ def show_end(screen, pause_font, clock):
 
         screen.blit(cfg.bedroom_background, cfg.bedroom_rect)
         screen.blit(cfg.console_image, cfg.console_rect)
+        new_start_button.draw(screen)
+        exit_button.draw(screen)
 
         go_show_score = pause_font.render(f"Игра закончена! Ваш счет: {cfg.score}", True, (176,176,176))
         go_score_rect = go_show_score.get_rect(center = (cfg.WIDTH // 2, (cfg.HEIGHT // 2) - 30))
@@ -53,4 +55,4 @@ def show_end(screen, pause_font, clock):
 
         pygame.display.flip()
             
-        clock.tick(cfg.speed)
+        clock.tick(60)

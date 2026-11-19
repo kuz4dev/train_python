@@ -19,8 +19,15 @@ def load_lives():
 def load_score():
     return load().get("score", cfg.score)
 
+def load_spaceship_coordinates():
+    data = load()
+    return (data.get("spaceship_x", cfg.spaceship_x), data.get("spaceship_y", cfg.spaceship_y))
 
-def save(score = None, lives = None, count = None):
+# def load_bullet_coordinates():
+#     return load.get("bullet_x", cfg.
+
+
+def save(score = None, lives = None, count = None, spaceship_x = None, spaceship_y = None):
     # подгружать наши данные из файла
     data = load()
     # мы проверяем в условии есть ли нужные поля
@@ -32,6 +39,13 @@ def save(score = None, lives = None, count = None):
         
     if score is not None:
         data["score"] = score
+
+    if spaceship_x is not None:
+        data["spaceship_x"] = spaceship_x
+
+    if spaceship_y is not None:
+        data["spaceship_y"] = spaceship_y
+
 
     with open(cfg.RECORD_DIR, "w", encoding="utf-8") as file:
         json.dump(data, file)

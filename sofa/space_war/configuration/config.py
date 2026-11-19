@@ -57,6 +57,9 @@ bullet_radius = 25
 #скорость снаряда
 bullet_speed = 7
 
+bullet_x = 0
+bullet_y = 0
+
 bullets = []
 meteorits = []
 spawn_timer = 0

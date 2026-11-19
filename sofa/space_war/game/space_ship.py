@@ -1,13 +1,15 @@
 from configuration import config as cfg
-from .record import load_lives, save
+from .record import load_lives, save, load_spaceship_coordinates
 import pygame
 
 class Spaceship:
     def __init__(self):
         self.width = cfg.spaceship_width
         self.height = cfg.spaceship_height
-        self.x = cfg.spaceship_x
-        self.y = cfg.spaceship_y
+        # подгружаем координаты корабля из info.json при старте
+        self.x, self.y = load_spaceship_coordinates()
+        # ограничение положения корабля в пределах экрана, если были изменения в конфиге
+        self.clamp_to_screen()
         self.image = cfg.spaceship_image
         self.speed = cfg.spaceship_speed
         self.lives = load_lives()

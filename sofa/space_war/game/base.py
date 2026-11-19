@@ -21,6 +21,7 @@ def playng_game():
     while cfg.running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
+                save(spaceship_x=ship.x, spaceship_y=ship.y)
                 cfg.running = False
                 cfg.new_game = False
                 
@@ -41,11 +42,11 @@ def playng_game():
                 if event.scancode == pygame.KSCAN_TAB:
                     # если игра на паузе
                     if cfg.paused:
-                        #постави
+                        #музыка без паузы
                         pygame.mixer.music.unpause()
-                        #
                     else:
                         pygame.mixer.music.pause()
+                        save(spaceship_y=ship.y, spaceship_x=ship.x)
                     cfg.paused = not cfg.paused
                 if event.scancode == pygame.KSCAN_C:
                     cfg.music = not cfg.music
