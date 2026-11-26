@@ -5,10 +5,14 @@ from configuration import config as cfg
 from .space_ship import Spaceship
 from .meteorit import Meteorit
 from .header import Header
-from .record import load_score, save
+from .record import load_count, save, load_score
+from .button import Button
+
 
 #пока показывает основную игру
 def playng_game():
+    # координата заднего фона, будет меняться по мере его движения
+    bg_x = 0
     # подгружаем очки из info.json при старте
     cfg.score = load_score()
     # создаем экземпляры классов
@@ -17,7 +21,8 @@ def playng_game():
     pressed = set()
     # создаем экземпляр класса Header
     header = Header()
-    
+    button_save = Button("Сохранение игры") 
+
     while cfg.running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -44,6 +49,14 @@ def playng_game():
                     if cfg.paused:
                         #музыка без паузы
                         pygame.mixer.music.unpause()
+                        button_save.draw()
+                        if button_save.is_clicked:
+                                save(
+                                    lives=cfg.lives,
+                                    score=cfg.score,
+                                    spaceship_x=cfg.spaceship_x,
+                                    spaceship_y=cfg.spaceship_y
+                                )
                     else:
                         pygame.mixer.music.pause()
                         save(spaceship_y=ship.y, spaceship_x=ship.x)
@@ -57,6 +70,11 @@ def playng_game():
                             pygame.mixer.music.pause()
                     
         if not cfg.paused:
+            # сдвигаем наш фон влево
+            bg_x -= cfg.background_speed
+            if bg_x <= -cfg.bg_width:
+                bg_x = 0
+            
             ship.move(pressed)
 
             # Логика метеоритов
@@ -107,7 +125,8 @@ def playng_game():
 
             cfg.meteorits = remaining_meteorits
 
-        cfg.screen.blit(cfg.background_image, (0, 0))
+        cfg.screen.blit(cfg.background_image, (bg_x, 0))
+        cfg.screen.blit(cfg.background_image, (bg_x + cfg.bg_width, 0))
 
         #вывод метеоритов
         for meteorit in cfg.meteorits:

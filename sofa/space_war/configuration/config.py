@@ -80,6 +80,8 @@ showing_game_over = False
 
 new_game = True
 
+background_speed = 1
+
 #шрифты
 font = pygame.font.Font(os.path.join(ASSETS_DIR, "pixelmplusbold.ttf"), 16)
 game_over = pygame.font.Font(os.path.join(ASSETS_DIR, "pixelmplusbold.ttf"), 25)
@@ -88,9 +90,11 @@ game_over = pygame.font.Font(os.path.join(ASSETS_DIR, "pixelmplusbold.ttf"), 25)
 start_background_image = pygame.image.load(os.path.join(ASSETS_DIR, "start_background.jpg")).convert()
 start_background_image = pygame.transform.scale(start_background_image, (WIDTH, HEIGHT))
 
-#во время игры задний фон
-background_image = pygame.image.load(os.path.join(ASSETS_DIR, "background.png")).convert()
-background_image = pygame.transform.scale(background_image, (WIDTH, HEIGHT))
+# подгрузка нового заднего фона
+background_image = pygame.image.load(os.path.join(ASSETS_DIR, "background.jpg")).convert()
+bg_ratio = HEIGHT / background_image.get_height()
+bg_width = int(background_image.get_width() * bg_ratio)
+background_image = pygame.transform.scale(background_image, (bg_width, HEIGHT))
 
 #конечный задний фон
 over_background_image = pygame.image.load(os.path.join(ASSETS_DIR, "over_background.jpg")).convert()

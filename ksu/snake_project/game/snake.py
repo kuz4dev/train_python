@@ -1,16 +1,18 @@
 from game import config as cfg
 import pygame
+from game.record import save, load_direction
 
 class Snake:
     def __init__(self):
         self.position = cfg.snake_position
         self.body = cfg.snake_body
-        self.direction = "RIGHT"
+        self.direction = load_direction()
         
     def set_position(self, new_position):
         self.position = new_position
+        # save(snake_position=self.position)
         
-    # меняем направление движения змейкиs
+    # меняем направление движения змейки
     def change_direction(self, new_direction):
         opposite_directions = {
             'UP': 'DOWN',
@@ -21,6 +23,8 @@ class Snake:
         
         if new_direction != opposite_directions[self.direction]:
             self.direction = new_direction
+            
+        # save(snake_direction=self.direction)
 
     # добавление новой части тела змейки и удаление хвоста, если змейка не ест
     def update_body(self):

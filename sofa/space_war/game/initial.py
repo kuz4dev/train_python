@@ -3,24 +3,27 @@ import os
 
 from configuration import config as cfg
 from .button import Button
+from .record import load
 
 
 # пока показывает начальный экран
 def initial_screen():
-    button = Button("Играть")
+    button_start = Button("Играть")
+    button_load = Button("Загрузить игру")
     
     while cfg.initial_window:
         #показ заднего фона
         cfg.screen.blit(cfg.start_background_image, (0, 0))
 
-        button.draw()
+        button_start.draw()
+        button_load.draw()
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 cfg.initial_window = False
                 cfg.new_game = False
                 
-            if button.is_clicked(event):
+            if button_start.is_clicked(event):
                 #закрытие начального окна
                 cfg.initial_window = False
                 #открытие игры
