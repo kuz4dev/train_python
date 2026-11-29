@@ -80,7 +80,7 @@ showing_game_over = False
 
 new_game = True
 
-background_speed = 1
+background_speed = 4
 
 #шрифты
 font = pygame.font.Font(os.path.join(ASSETS_DIR, "pixelmplusbold.ttf"), 16)
@@ -113,8 +113,9 @@ bullet_image = pygame.image.load(os.path.join(ASSETS_DIR, "bullet.png")).convert
 bullet_image = pygame.transform.scale(bullet_image, (bullet_radius, bullet_radius))
 
 music_loader = {
+    "main_track": os.path.join(ASSETS_DIR, "main_track.mp3"),
     "over_track": os.path.join(ASSETS_DIR, "over_track.mp3"),
-    "main_track": os.path.join(ASSETS_DIR, "main_track.mp3")
+    "start_track": os.path.join(ASSETS_DIR, "initial_song.mp3"),
 }
 
 sound_loader = {
@@ -124,4 +125,4 @@ sound_loader = {
 }
 
 for sound in sound_loader.values():
-    sound.set_volume(0.2)
+    sound.set_volume(0.1)

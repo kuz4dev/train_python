@@ -9,8 +9,8 @@ from .record import load_count, save, load_score
 
 # пока показывает экран проигрыша
 def gameover_screen(): 
-    button_over = Button("Закрыть", 400) 
-    button_game = Button("Начать новую игру")
+    button_over = Button("Закрыть", cfg.HEIGHT // 2, 300, [125, 125, 227]) 
+    button_game = Button("Начать новую игру", cfg.HEIGHT // 2 - 50, 300, [125, 125, 227])
     # музыка геймовера  
     pygame.mixer.music.stop()
     pygame.mixer.music.load(cfg.music_loader["over_track"])
@@ -35,10 +35,10 @@ def gameover_screen():
     )
 
     text1 = cfg.font.render(f"Рекорд игры: {read_score}", True, (255, 255, 255))
-    control_text1 = text1.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // 2))
+    control_text1 = text1.get_rect(center = (cfg.WIDTH // 2 + 100, cfg.HEIGHT // 2 + 150))
 
     text2 = cfg.font.render(f"Лучший рекорд: {read_record}", True, (255, 255, 255))
-    control_text2 = text2.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // 2 - 20))
+    control_text2 = text2.get_rect(center = (cfg.WIDTH // 2 + 140, cfg.HEIGHT // 2 + 170))
 
     while cfg.showing_game_over:
         for event in pygame.event.get():
@@ -59,8 +59,8 @@ def gameover_screen():
         cfg.screen.blit(cfg.over_background_image, (0, 0))
         cfg.screen.blit(text1, control_text1)
         cfg.screen.blit(text2, control_text2)
-        button_over.draw()
-        button_game.draw()
+        button_over.draw([59, 59, 168])
+        button_game.draw([59, 59, 168])
 
         pygame.display.flip()
         cfg.clock.tick(60)
