@@ -9,6 +9,9 @@ from .record import load_count, save, load_score
 
 # пока показывает экран проигрыша
 def gameover_screen(): 
+    if not cfg.showing_game_over:
+        return
+    
     button_over = Button("Закрыть", cfg.HEIGHT // 2, 300, [125, 125, 227]) 
     button_game = Button("Начать новую игру", cfg.HEIGHT // 2 - 50, 300, [125, 125, 227])
     # музыка геймовера  

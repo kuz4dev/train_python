@@ -6,13 +6,19 @@ class Spaceship:
     def __init__(self):
         self.width = cfg.spaceship_width
         self.height = cfg.spaceship_height
-        # подгружаем координаты корабля из info.json при старте
-        self.x, self.y = load_spaceship_coordinates()
-        # ограничение положения корабля в пределах экрана, если были изменения в конфиге
-        self.clamp_to_screen()
         self.image = cfg.spaceship_image
         self.speed = cfg.spaceship_speed
-        self.lives = load_lives()
+        
+        if cfg.load_saved_game:
+            self.x, self.y = load_spaceship_coordinates()
+            self.lives = load_lives()
+        else:
+            self.x = cfg.spaceship_x
+            self.y = cfg.spaceship_y
+            self.lives = cfg.lives
+            
+        self.clamp_to_screen()
+
     
     # отображение прямоугольника (размеры) корабля
     @property

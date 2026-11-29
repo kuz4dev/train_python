@@ -29,7 +29,9 @@ def initial_screen():
                 cfg.new_game = False
                 
             if button_start.is_clicked(event):
+                cfg.load_saved_game = False
                 #закрытие начального окна
+                cfg.paused = False
                 cfg.initial_window = False
                 #открытие игры
                 cfg.running = True
@@ -39,6 +41,21 @@ def initial_screen():
                 pygame.mixer.music.load(cfg.music_loader["main_track"])
                 pygame.mixer.music.set_volume(0.15)
                 pygame.mixer.music.play(-1)
+
+            if button_load.is_clicked(event):
+                cfg.load_saved_game = True
+                cfg.initial_window = False
+                cfg.running = True
+                cfg.paused = True
+                                
+                pygame.mixer.music.stop()
+                #музыка
+                pygame.mixer.music.load(cfg.music_loader["main_track"])
+                pygame.mixer.music.set_volume(0.15)
+                pygame.mixer.music.play(-1)
+                pygame.mixer.music.pause()
+                #загружается игра со значениями из инфо, на паузе
+                #если кнопка сохранения нажата на паузе, загружается начальный экран
 
         pygame.display.flip()
         cfg.clock.tick(60)

@@ -14,14 +14,19 @@ def playng_game():
     # координата заднего фона, будет меняться по мере его движения
     bg_x = 0
     # подгружаем очки из info.json при старте
-    cfg.score = load_score()
+    if cfg.load_saved_game:
+        cfg.score = load_score()
+    else:
+        cfg.score = 0
     # создаем экземпляры классов
     ship = Spaceship()
     # создать список нажатых клавиш
     pressed = set()
     # создаем экземпляр класса Header
     header = Header()
-    button_save = Button("Сохранение игры") 
+    button_save = Button("Сохранение игры", cfg.HEIGHT // 2 + 110)
+    
+    # , 300, [0, 55, 87]
 
     while cfg.running:
         for event in pygame.event.get():
@@ -37,7 +42,22 @@ def playng_game():
                     #выпуск пули
                     cfg.bullets.append(ship.shoot())
                     cfg.sound_loader["shoot_sound"].play()
-
+                    
+                    
+            if cfg.paused and button_save.is_clicked(event):
+                save(
+                    lives=ship.lives,
+                    score=cfg.score,
+                    spaceship_x=ship.x,
+                    spaceship_y=ship.y
+                    )
+                
+                cfg.running = False
+                cfg.paused = False
+                cfg.initial_window = True
+                cfg.bullets = []
+                cfg.meteorits = []
+                cfg.spawn_timer = 0
                     
             if event.type == pygame.KEYUP:
                 pressed.discard(event.scancode)
@@ -49,14 +69,6 @@ def playng_game():
                     if cfg.paused:
                         #музыка без паузы
                         pygame.mixer.music.unpause()
-                        button_save.draw()
-                        if button_save.is_clicked:
-                                save(
-                                    lives=cfg.lives,
-                                    score=cfg.score,
-                                    spaceship_x=cfg.spaceship_x,
-                                    spaceship_y=cfg.spaceship_y
-                                )
                     else:
                         pygame.mixer.music.pause()
                         save(spaceship_y=ship.y, spaceship_x=ship.x)
@@ -156,6 +168,9 @@ def playng_game():
             cfg.screen.blit(paused_text, pause_rect)
             cfg.screen.blit(control_text, control_rect)
             cfg.screen.blit(control_text2, control_rect2)
+            
+            button_save.draw([0, 55, 87])
+    
 
         
         pygame.display.flip()

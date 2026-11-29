@@ -37,6 +37,16 @@ def game_cycle(screen, score_font, pause_font, clock, food_event, boost_event, o
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
+                save(
+                    record = cfg.score, 
+                    score = None, 
+                    snake_direction = snake.direction,
+                    current_boost = None, 
+                    current_food = None, 
+                    current_obstacles = None, 
+                    snake_position = None, 
+                    snake_body = None
+                )
                 cfg.running = False
                 cfg.is_open = False
 

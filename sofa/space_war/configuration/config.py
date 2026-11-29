@@ -77,7 +77,7 @@ music = True
 running = False
 initial_window = True
 showing_game_over = False
-
+load_saved_game = False
 new_game = True
 
 background_speed = 4
