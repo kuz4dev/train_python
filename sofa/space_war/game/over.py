@@ -34,7 +34,9 @@ def gameover_screen():
         lives=cfg.lives,
         score=0,
         spaceship_x=cfg.spaceship_x,
-        spaceship_y=cfg.spaceship_y
+        spaceship_y=cfg.spaceship_y,
+        meteorits=[],
+        bullets=[]
     )
 
     text1 = cfg.font.render(f"Рекорд игры: {read_score}", True, (255, 255, 255))

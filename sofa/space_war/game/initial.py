@@ -14,7 +14,7 @@ def initial_screen():
     pygame.mixer.music.play(-1)
 
     button_start = Button("Играть", cfg.HEIGHT // 2 - 50, 300, [11, 11, 41])
-    button_load = Button("Загрузить игру", cfg.HEIGHT // 2, 300, [11, 11, 41])
+    button_load = Button("Загрузить игру", cfg.HEIGHT // 2, 300 + 30, [11, 11, 41])
     
     while cfg.initial_window:
         #показ заднего фона

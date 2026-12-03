@@ -23,11 +23,13 @@ def load_spaceship_coordinates():
     data = load()
     return (data.get("spaceship_x", cfg.spaceship_x), data.get("spaceship_y", cfg.spaceship_y))
 
-# def load_bullet_coordinates():
-#     return load.get("bullet_x", cfg.
+def load_meteorits():
+    return load().get("meteorits", [])
 
+def load_bullets():
+    return load().get("bullets", [])
 
-def save(score = None, lives = None, count = None, spaceship_x = None, spaceship_y = None):
+def save(score = None, lives = None, count = None, spaceship_x = None, spaceship_y = None, meteorits = None, bullets = None):
     # подгружать наши данные из файла
     data = load()
     # мы проверяем в условии есть ли нужные поля
@@ -45,7 +47,12 @@ def save(score = None, lives = None, count = None, spaceship_x = None, spaceship
 
     if spaceship_y is not None:
         data["spaceship_y"] = spaceship_y
+        
+    if meteorits is not None:
+        data["meteorits"] = meteorits
 
+    if bullets is not None:
+        data["bullets"] = bullets
 
     with open(cfg.RECORD_DIR, "w", encoding="utf-8") as file:
         json.dump(data, file)

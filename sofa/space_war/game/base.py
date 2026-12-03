@@ -5,7 +5,7 @@ from configuration import config as cfg
 from .space_ship import Spaceship
 from .meteorit import Meteorit
 from .header import Header
-from .record import load_count, save, load_score
+from .record import load_count, save, load_score, load_meteorits, load_bullets
 from .button import Button
 
 
@@ -16,15 +16,21 @@ def playng_game():
     # подгружаем очки из info.json при старте
     if cfg.load_saved_game:
         cfg.score = load_score()
+        cfg.meteorits = [Meteorit(**m) for m in load_meteorits()]
+        cfg.bullets = load_bullets()
     else:
         cfg.score = 0
+        cfg.meteorits = []
+        cfg.bullets = []
+
     # создаем экземпляры классов
     ship = Spaceship()
     # создать список нажатых клавиш
     pressed = set()
     # создаем экземпляр класса Header
     header = Header()
-    button_save = Button("Сохранение игры", cfg.HEIGHT // 2 + 110)
+    button_save = Button("Сохранение игры", cfg.HEIGHT // 2 + 60, 300)
+    button_continue = Button("Продолжить", cfg.HEIGHT // 2 + 80, 300)
     
     # , 300, [0, 55, 87]
 
@@ -49,7 +55,9 @@ def playng_game():
                     lives=ship.lives,
                     score=cfg.score,
                     spaceship_x=ship.x,
-                    spaceship_y=ship.y
+                    spaceship_y=ship.y,
+                    meteorits=[m.to_dict() for m in cfg.meteorits],
+                    bullets=cfg.bullets
                     )
                 
                 cfg.running = False
@@ -62,9 +70,13 @@ def playng_game():
             if event.type == pygame.KEYUP:
                 pressed.discard(event.scancode)
                 
+            if button_continue.is_clicked(event):
+                pygame.mixer.music.unpause()
+                cfg.paused = not cfg.paused
+
             if event.type == pygame.KEYDOWN:
                 #если нажат таб
-                if event.scancode == pygame.KSCAN_TAB:
+                if event.scancode == pygame.KSCAN_TAB or button_continue.is_clicked(event):
                     # если игра на паузе
                     if cfg.paused:
                         #музыка без паузы
@@ -160,9 +172,9 @@ def playng_game():
             control_text2 = cfg.font.render("TAB - пауза/продолжить, C - включить/выключить музыку", True, (255, 255, 255))
 
             #расположение текста
-            pause_rect = paused_text.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // 2))
-            control_rect = control_text.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // 2 + 70))
-            control_rect2 = control_text2.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // 2 + 90))
+            pause_rect = paused_text.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // 2 - 40))
+            control_rect = control_text.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // 2 + 110))
+            control_rect2 = control_text2.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // + 140))
 
             #вывод текста
             cfg.screen.blit(paused_text, pause_rect)
@@ -170,6 +182,7 @@ def playng_game():
             cfg.screen.blit(control_text2, control_rect2)
             
             button_save.draw([0, 55, 87])
+            button_continue.draw([0, 55, 87])
     
 
         
