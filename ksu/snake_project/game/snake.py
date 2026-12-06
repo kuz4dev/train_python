@@ -7,18 +7,12 @@ class Snake:
         self.position = load_snake_position()
         self.body = load_snake_body()
         self.direction = load_direction()
-        
+        self.head_color = pygame.Color(213,149,239)
+        self.body_center_color = pygame.Color(241,246,147)
+        self.tail_color = pygame.Color(110,235,237)
+
     def set_position(self, new_position):
         self.position = new_position
-    #     save(snake_position=self.position)
-
-    # def set_body(self, new_body):
-    #     self.body = new_body
-    #     save(snake_body=self.body)
-
-    # def set_direction(self, new_direction):
-    #     self.direction = new_direction
-    #     save(snake_body=self.direction)
         
     # меняем направление движения змейки
     def change_direction(self, new_direction):
@@ -63,22 +57,31 @@ class Snake:
             
     def self_collision(self):
         return self.position in self.body[1:]
+    
+    
+    def _get_color(self, index, length):
+        t = index / max(length - 1, 10)
+        if t < 0.5:
+            return self.head_color.lerp(self.body_center_color, t * 2)
+        else:
+            return self.body_center_color.lerp(self.tail_color, (t - 0.5) * 2)
+        
+    def get_average_color(self):
+        snake_len = len(self.body)
+        colors = [self._get_color(index, snake_len) for index in range(snake_len)]
+        
+        red = sum(color.r for color in colors) // snake_len
+        green = sum(color.g for color in colors) // snake_len
+        blue = sum(color.b for color in colors) // snake_len
+        
+        return (red, green, blue)
+    
 
     def draw_body(self, screen):
-        head_color = pygame.Color(213,149,239)
-        body_center_color = pygame.Color(241,246,147)
-        tail_color = pygame.Color(110,235,237)
-        
         length = len(self.body)
         
         for i, one in enumerate(self.body):
-            t = i / max(length - 1, 10)
-
-            if t < 0.5:
-                color = head_color.lerp(body_center_color, t * 2)
-            else:
-                color = body_center_color.lerp(tail_color, (t - 0.5) * 2)
-            
+            color = self._get_color(i, length)
             pygame.draw.rect(screen, color, pygame.Rect(one[0], one[1], cfg.BLOCK, cfg.BLOCK))
 
     def get_boost(self):

@@ -7,6 +7,7 @@ from .meteorit import Meteorit
 from .header import Header
 from .record import load_count, save, load_score, load_meteorits, load_bullets
 from .button import Button
+from settings import settings_menu
 
 
 #пока показывает основную игру
@@ -31,6 +32,7 @@ def playng_game():
     header = Header()
     button_save = Button("Сохранение игры", cfg.HEIGHT // 2 + 60, 300)
     button_continue = Button("Продолжить", cfg.HEIGHT // 2 + 80, 300)
+    button_settings = Button("настр.", 10, cfg.WIDTH // 2)
     
     # , 300, [0, 55, 87]
 
@@ -66,6 +68,13 @@ def playng_game():
                 cfg.bullets = []
                 cfg.meteorits = []
                 cfg.spawn_timer = 0
+            
+            if button_continue.is_clicked(event):
+                cfg.setting = True
+                cfg.running = False
+                pygame.mixer.music.stop
+                settings_menu()
+                pygame.mixer.music.play
                     
             if event.type == pygame.KEYUP:
                 pressed.discard(event.scancode)

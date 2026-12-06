@@ -1,5 +1,5 @@
 import pygame
-from game import record as rcd
+from game.record import save, load_record
 from game import config as cfg
 from game import Button
 from game import reset_game
@@ -8,13 +8,25 @@ new_start_button = Button((187, 504), 35)
 exit_button = Button((813, 504), 35)
 
 def show_end(screen, pause_font, clock):
+    if not cfg.game_over:
+        return
     
     # проверяем и записываем новый рекорд, если он есть
-    read_record = rcd.load_record()
+    read_record = load_record()
     print(f"Предыдущий рекорд: {read_record}")
     
-    if cfg.score > read_record: 
-        rcd.save_record(cfg.score)
+    if cfg.score > read_record:
+        save(record=cfg.score)
+        
+    save(
+        score = 0,
+        snake_direction = "RIGHT",
+        current_boost = [],
+        current_food = [],
+        current_obstacles = [], 
+        snake_position = [100, 160],
+        snake_body = [[100, 100], [80, 100]]
+    )
 
     while cfg.game_over:
 
@@ -31,7 +43,7 @@ def show_end(screen, pause_font, clock):
         go_exit_rect = exit_go_text.get_rect(center = (cfg.WIDTH // 2, (cfg.HEIGHT // 2) - 5))
         screen.blit(exit_go_text, go_exit_rect)
 
-        record_text = pause_font.render(f"Рекорд: {rcd.load_record()}", True, (176,176,176))
+        record_text = pause_font.render(f"Рекорд: {load_record()}", True, (176,176,176))
         record_rect = record_text.get_rect(center = (cfg.WIDTH // 2, (cfg.HEIGHT // 2) + 30))
         screen.blit(record_text, record_rect)
 

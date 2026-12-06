@@ -1,1 +1,1 @@
-{"count": 100, "lives": 3, "score": 3, "spaceship_x": 10, "spaceship_y": 470, "meteorits": [{"x": 180, "y": 193, "speed": 4, "angle": 350, "rotation_speed": 4}, {"x": 590, "y": 344, "speed": 3, "angle": 202, "rotation_speed": -3}, {"x": 790, "y": 311, "speed": 7, "angle": 214, "rotation_speed": 7}], "bullets": []}
+{"count": 100, "lives": 2, "score": 2, "spaceship_x": 10, "spaceship_y": 294, "meteorits": [{"x": 620, "y": 226, "speed": 3, "angle": 263, "rotation_speed": 3}], "bullets": []}

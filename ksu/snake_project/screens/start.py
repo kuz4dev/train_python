@@ -30,7 +30,6 @@ def show_start(screen, pause_font, clock):
                 # начать игру
                 cfg.start_screen = False
                 cfg.running = True
-                print('наша кнопка нажата')
 
             if exit_button.is_clicked(event) or event.type == pygame.QUIT:
                 cfg.start_screen = False

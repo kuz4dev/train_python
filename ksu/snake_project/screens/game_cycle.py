@@ -8,11 +8,18 @@ from game import (
     Snake,
 )
 import random
+from game.record import save, load_score, load_boost, load_obstacles, load_food
 
 # создать список нажатых клавиш
 pressed = set()
 
 def game_cycle(screen, score_font, pause_font, clock, food_event, boost_event, obstacle_event):
+    
+    cfg.score = load_score()
+    cfg.current_boost = load_boost()
+    cfg.current_obstacles = load_obstacles()
+    cfg.current_food = [[food[0], food[1], random.choice(cfg.food_image)] for food in load_food()]
+    
     snake = Snake()
     
     pygame.time.set_timer(food_event, 2500)
@@ -23,29 +30,28 @@ def game_cycle(screen, score_font, pause_font, clock, food_event, boost_event, o
 
     cfg.load_sound()
     
-    cfg.sft_buff.set_volume(0.1)
-    cfg.sft_collision.set_volume(0.1)
-    cfg.sft_eat.set_volume(0.1)
-    cfg.paused_soundtrack.set_volume(0.1)
+    cfg.sft_buff.set_volume(0)
+    cfg.sft_collision.set_volume(0)
+    cfg.sft_eat.set_volume(0)
+    cfg.paused_soundtrack.set_volume(0)
 
     pygame.mixer.music.play(-1)
-    pygame.mixer.music.set_volume(0.1)
+    pygame.mixer.music.set_volume(0)
 
     while cfg.running:
 
         next_pos = snake.get_next_position()
-
+        
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 save(
-                    record = cfg.score, 
-                    score = None, 
+                    score = cfg.score,
                     snake_direction = snake.direction,
-                    current_boost = None, 
-                    current_food = None, 
-                    current_obstacles = None, 
-                    snake_position = None, 
-                    snake_body = None
+                    current_boost = cfg.current_boost,
+                    current_food = [[food[0], food[1]] for food in cfg.current_food],
+                    current_obstacles = cfg.current_obstacles, 
+                    snake_position = snake.position, 
+                    snake_body = snake.body
                 )
                 cfg.running = False
                 cfg.is_open = False
@@ -70,6 +76,15 @@ def game_cycle(screen, score_font, pause_font, clock, food_event, boost_event, o
                     if cfg.paused:
                         pygame.mixer.music.pause()
                         cfg.paused_soundtrack.play(-1)
+                        save(
+                            score = cfg.score,
+                            snake_direction = snake.direction,
+                            current_boost = cfg.current_boost,
+                            current_food = [[food[0], food[1]] for food in cfg.current_food],
+                            current_obstacles = cfg.current_obstacles, 
+                            snake_position = snake.position, 
+                            snake_body = snake.body
+                        )
                     else:
                         pygame.mixer.music.unpause()
                         cfg.paused_soundtrack.stop()
@@ -121,7 +136,7 @@ def game_cycle(screen, score_font, pause_font, clock, food_event, boost_event, o
             draw_grid(screen)
 
             # очки сверху экрана
-            ingame_score = score_font.render(f"SCORE: {str(cfg.score).zfill(15)}", True, (82,87,91))
+            ingame_score = score_font.render(f"SCORE: {str(cfg.score).zfill(15)}", True, snake.get_average_color())
             ingame_score_rect = ingame_score.get_rect(center = (cfg.WIDTH // 2, 50))
             screen.blit(ingame_score, ingame_score_rect)
 
