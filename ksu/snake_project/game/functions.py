@@ -55,3 +55,18 @@ def draw_grid(screen):
     while x <= cfg.WIDTH - cfg.rl_edge:
         pygame.draw.line(screen, (204,229,245), (x, cfg.upper_edge), (x, cfg.HEIGHT - cfg.down_edge), 2)
         x += cfg.BLOCK
+        
+        
+def draw_text_with_outline(screen, font, text, color, center, outline_color=(255, 255, 255), thickness=2):
+    outline_surface = font.render(text, True, outline_color)
+    
+    for dx in (-thickness, 0, thickness):
+        for dy in (-thickness, 0, thickness):
+            if dx != 0 or dy != 0:
+                outline_rect = outline_surface.get_rect(center=(center[0] + dx, center[1] + dy))
+                screen.blit(outline_surface, outline_rect)
+                
+    text_surf = font.render(text, True, color)
+    text_rect = text_surf.get_rect(center = center)
+    screen.blit(text_surf, text_rect)
+    

@@ -26,6 +26,7 @@ def settings_menu():
                 cfg.setting = False
 
             if button_contunie.is_clicked(event):
+                pygame.mixer.music.stop()
                 cfg.running = True
                 cfg.setting = False
 

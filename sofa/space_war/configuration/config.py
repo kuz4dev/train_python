@@ -96,8 +96,11 @@ bg_ratio = HEIGHT / background_image.get_height()
 bg_width = int(background_image.get_width() * bg_ratio)
 background_image = pygame.transform.scale(background_image, (bg_width, HEIGHT))
 
-setting_image = pygame.image.load(os.path.join(ASSETS_DIR, "setting.jpg")).convert()
-setting_image = pygame.transform.scale(setting_image, (bg_width, HEIGHT))
+# подгрузка заднего фона настроек
+setting_image = pygame.image.load(os.path.join(ASSETS_DIR, "background_settings.jpg")).convert()
+setting_ratio = HEIGHT / setting_image.get_height()
+setting_width = int(setting_image.get_width() * setting_ratio)
+setting_image = pygame.transform.scale(setting_image, (setting_width, HEIGHT))
 
 #конечный задний фон
 over_background_image = pygame.image.load(os.path.join(ASSETS_DIR, "over_background.jpg")).convert()

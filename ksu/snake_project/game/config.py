@@ -22,6 +22,9 @@ running = False
 # пауза
 paused = False
 
+#настройки
+settings = False
+
 # переменная открытого окна
 is_open = True
 

@@ -7,7 +7,7 @@ from .meteorit import Meteorit
 from .header import Header
 from .record import load_count, save, load_score, load_meteorits, load_bullets
 from .button import Button
-from settings import settings_menu
+from .settings import settings_menu
 
 
 #пока показывает основную игру
@@ -32,9 +32,7 @@ def playng_game():
     header = Header()
     button_save = Button("Сохранение игры", cfg.HEIGHT // 2 + 60, 300)
     button_continue = Button("Продолжить", cfg.HEIGHT // 2 + 80, 300)
-    button_settings = Button("настр.", 10, cfg.WIDTH // 2)
-    
-    # , 300, [0, 55, 87]
+    button_settings = Button("Настр.", 10, cfg.WIDTH // 2)
 
     while cfg.running:
         for event in pygame.event.get():
@@ -62,12 +60,11 @@ def playng_game():
                     bullets=cfg.bullets
                     )
                 
-                cfg.running = False
-                cfg.paused = False
-                cfg.initial_window = True
-                cfg.bullets = []
-                cfg.meteorits = []
-                cfg.spawn_timer = 0
+            if not cfg.paused and button_settings.is_clicked(event):
+                pygame.mixer.music.stop
+                cfg.setting = True
+                settings_menu()
+                pygame.mixer.music.play
             
             if button_continue.is_clicked(event):
                 cfg.setting = True
@@ -89,7 +86,7 @@ def playng_game():
                     # если игра на паузе
                     if cfg.paused:
                         #музыка без паузы
-                        pygame.mixer.music.unpause()
+                        settings_menu()
                     else:
                         pygame.mixer.music.pause()
                         save(spaceship_y=ship.y, spaceship_x=ship.x)
@@ -173,6 +170,8 @@ def playng_game():
         
         header.draw(ship.lives, cfg.score)
 
+        button_settings.draw([0, 55, 87])
+
         #пауза
         if cfg.paused:
             #текст
@@ -192,6 +191,7 @@ def playng_game():
             
             button_save.draw([0, 55, 87])
             button_continue.draw([0, 55, 87])
+
     
 
         

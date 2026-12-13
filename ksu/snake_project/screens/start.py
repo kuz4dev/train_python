@@ -6,6 +6,13 @@ start_button = Button((187, 504), 35)
 exit_button = Button((813, 504), 35)
 
 def show_start(screen, pause_font, clock):
+    
+    # button_settings = Button((cfg.WIDTH - 50, 10), 30)
+    # if button_settings.is_clicked(event):
+    #     # вызываем функцию настроек
+    #     # show_settings()
+    
+    
     while cfg.start_screen:
         screen.blit(cfg.bedroom_background, cfg.bedroom_rect)
         screen.blit(cfg.console_image, cfg.console_rect)

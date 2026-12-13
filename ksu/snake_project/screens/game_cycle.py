@@ -6,6 +6,7 @@ from game import (
     boost_spawn,
     draw_grid,
     Snake,
+    draw_text_with_outline,
 )
 import random
 from game.record import save, load_score, load_boost, load_obstacles, load_food
@@ -135,10 +136,12 @@ def game_cycle(screen, score_font, pause_font, clock, food_event, boost_event, o
             # сетка
             draw_grid(screen)
 
+
+            draw_text_with_outline(screen, score_font, f"SCORE: {str(cfg.score).zfill(15)}", snake.get_average_color(), (cfg.WIDTH // 2, 50), outline_color=(255, 255, 255), thickness=1.5)
             # очки сверху экрана
-            ingame_score = score_font.render(f"SCORE: {str(cfg.score).zfill(15)}", True, snake.get_average_color())
-            ingame_score_rect = ingame_score.get_rect(center = (cfg.WIDTH // 2, 50))
-            screen.blit(ingame_score, ingame_score_rect)
+            # ingame_score = score_font.render(f"SCORE: {str(cfg.score).zfill(15)}", True, snake.get_average_color())
+            # ingame_score_rect = ingame_score.get_rect(center = (cfg.WIDTH // 2, 50))
+            # screen.blit(ingame_score, ingame_score_rect)
 
             # постоянная перезапись головы и удаление хвоста для иллюзии движения
             snake.update_body()
