@@ -1,9 +1,11 @@
 import pygame
 from game import Button
 from game import config as cfg
+from .settings import show_settings
 
 start_button = Button((187, 504), 35)
 exit_button = Button((813, 504), 35)
+settings_button = Button((802, 348), 10)
 
 def show_start(screen, pause_font, clock):
     
@@ -42,10 +44,17 @@ def show_start(screen, pause_font, clock):
                 cfg.start_screen = False
                 cfg.is_open = False
 
+            if settings_button.is_clicked(event):
+                cfg.start_screen = False
+                cfg.settings = True
+                show_settings(screen, cfg.bedroom_background, clock)
+
 
         pygame.display.flip()
         
         clock.tick(60)
+        
+# time - Mouse button pressed at: (802, 348)
         
         
 # Mouse button pressed at: (813, 504) - right click

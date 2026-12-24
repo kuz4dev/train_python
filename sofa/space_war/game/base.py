@@ -31,8 +31,8 @@ def playng_game():
     # создаем экземпляр класса Header
     header = Header()
     button_save = Button("Сохранение игры", cfg.HEIGHT // 2 + 60, 300)
-    button_continue = Button("Продолжить", cfg.HEIGHT // 2 + 80, 300)
-    button_settings = Button("Настр.", 10, cfg.WIDTH // 2)
+    button_continue = Button("Продолжить", cfg.HEIGHT // 2 + 60, 300 + 30)
+    button_settings = Button(y = 10, x = cfg.WIDTH // 2, image_button = "settings.jpg")
 
     while cfg.running:
         for event in pygame.event.get():
@@ -62,7 +62,6 @@ def playng_game():
                 
             if not cfg.paused and button_settings.is_clicked(event):
                 pygame.mixer.music.stop
-                cfg.setting = True
                 settings_menu()
                 pygame.mixer.music.play
             
@@ -70,7 +69,6 @@ def playng_game():
                 cfg.setting = True
                 cfg.running = False
                 pygame.mixer.music.stop
-                settings_menu()
                 pygame.mixer.music.play
                     
             if event.type == pygame.KEYUP:
@@ -84,21 +82,11 @@ def playng_game():
                 #если нажат таб
                 if event.scancode == pygame.KSCAN_TAB or button_continue.is_clicked(event):
                     # если игра на паузе
-                    if cfg.paused:
-                        #музыка без паузы
-                        settings_menu()
-                    else:
+                    if cfg.paused == False:
                         pygame.mixer.music.pause()
                         save(spaceship_y=ship.y, spaceship_x=ship.x)
                     cfg.paused = not cfg.paused
-                if event.scancode == pygame.KSCAN_C:
-                    cfg.music = not cfg.music
-                    if not cfg.paused:
-                        if cfg.music:
-                            pygame.mixer.music.unpause()
-                        else:
-                            pygame.mixer.music.pause()
-                    
+    
         if not cfg.paused:
             # сдвигаем наш фон влево
             bg_x -= cfg.background_speed
@@ -174,20 +162,20 @@ def playng_game():
 
         #пауза
         if cfg.paused:
-            #текст
-            paused_text = cfg.font.render("Пауза!", True, (255, 255, 255))
-            control_text = cfg.font.render("WS - управление, E - выстрел", True, (255, 255, 255))
-            control_text2 = cfg.font.render("TAB - пауза/продолжить, C - включить/выключить музыку", True, (255, 255, 255))
+            # #текст
+            # paused_text = cfg.font.render("Пауза!", True, (255, 255, 255))
+            # control_text = cfg.font.render("WS - управление, E - выстрел", True, (255, 255, 255))
+            # control_text2 = cfg.font.render("TAB - пауза/продолжить, C - включить/выключить музыку", True, (255, 255, 255))
 
-            #расположение текста
-            pause_rect = paused_text.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // 2 - 40))
-            control_rect = control_text.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // 2 + 110))
-            control_rect2 = control_text2.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // + 140))
+            # #расположение текста
+            # pause_rect = paused_text.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // 2 + 100))
+            # control_rect = control_text.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // 2 + 110))
+            # control_rect2 = control_text2.get_rect(center = (cfg.WIDTH // 2, cfg.HEIGHT // + 140))
 
-            #вывод текста
-            cfg.screen.blit(paused_text, pause_rect)
-            cfg.screen.blit(control_text, control_rect)
-            cfg.screen.blit(control_text2, control_rect2)
+            # #вывод текста
+            # cfg.screen.blit(paused_text, pause_rect)
+            # cfg.screen.blit(control_text, control_rect)
+            # cfg.screen.blit(control_text2, control_rect2)
             
             button_save.draw([0, 55, 87])
             button_continue.draw([0, 55, 87])

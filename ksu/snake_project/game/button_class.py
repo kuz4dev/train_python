@@ -2,10 +2,11 @@ import pygame
 import math
 
 class Button():
-    def __init__(self, center, radius, color=(235,199,245)):
+    def __init__(self, center, radius, color=(235,199,245), filled=False):
             self.color = color
             self.center = center
             self.radius = radius
+            self.filled = filled
             # 0 - полностью прозрачный, 255 - полностью непрозрачный
             self.normal_surf, self.normal_rect = self._make_glow(extra_radius=4, max_alpha=50)
             self.hover_surf, self.hover_rect = self._make_glow(extra_radius=9, max_alpha=255)
@@ -21,7 +22,10 @@ class Button():
             
             pygame.draw.circle(surf, (*self.color, int(alpha)), center, self.radius + i, 2)
             
-        pygame.draw.circle(surf, (*self.color, max_alpha), center, self.radius, 2)
+        if self.filled:
+            pygame.draw.circle(surf, (*self.color, 255), center, self.radius, 0)
+        else:
+            pygame.draw.circle(surf, (*self.color, max_alpha), center, self.radius, 2)
         
         return surf, surf.get_rect(center=self.center)
             
